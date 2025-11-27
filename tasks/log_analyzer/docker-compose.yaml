@@ -1,0 +1,16 @@
+version: '3'
+
+services:
+
+  log_analyzer:
+
+    build: .
+
+    container_name: log_analyzer_task
+
+    volumes:
+
+      - .:/workspace
+
+    working_dir: /workspace
+

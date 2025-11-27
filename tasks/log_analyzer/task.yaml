@@ -1,0 +1,64 @@
+task_id: "log_analyzer"
+
+task_name: "Log Analyzer: Extract Error Codes"
+
+difficulty: "easy"
+
+
+
+instruction: |
+
+  You are inside a Linux environment with a directory `/workspace/data/`
+
+  that contains a log file named `system.log`.
+
+
+
+  Your task is to:
+
+
+
+  1. Read the file `/workspace/data/system.log`.
+
+  2. Extract all lines that contain the pattern: `ERROR CODE <number>`.
+
+  3. Extract the numeric `<number>` from each line.
+
+  4. Sort the numbers in ascending order.
+
+  5. Write the sorted numbers to a file named `error_report.txt`
+
+     (one number per line) in the `/workspace/` directory.
+
+
+
+  Rules:
+
+  - Do NOT use wildcards to locate the file — the path must be explicit.
+
+  - Do NOT modify or rewrite `system.log`.
+
+  - Output must contain exactly one number per line.
+
+  - There must be no headers, no labels, no spaces, no empty lines.
+
+  - Sorting must be numeric ascending.
+
+
+
+resources:
+
+  - path: "/workspace/data/system.log"
+
+    type: "file"
+
+
+
+success_criteria:
+
+  - "error_report.txt exists"
+
+  - "error_report.txt contains ONLY sorted numeric error code values"
+
+  - "Output is fully validated by test suite"
+
